@@ -6,11 +6,12 @@ Toggleable universal arguments.
 ### Table of Contents
 - [Introduction](#introduction)
 - [Installation](#installation)
+- [Testing](#testing)
 - [Contributions](#contributions)
 - [License](#license)
 
 ## Introduction
-universal-toggle provides an Emacs minor mode that replaces the `self-insert-command` keybinds 1 to 9, as well as the minus hyphen (-) and the plus sign (+) with, respectively, the functions `digit-argument`, `negative-argument`, and `universal-argument`.  
+**universal-toggle** provides an Emacs minor mode that replaces the `self-insert-command` keybinds 1 to 9, as well as the minus hyphen (-) and the plus sign (+) with, respectively, the functions `digit-argument`, `negative-argument`, and `universal-argument`.  
 
 ## Installation
 You can install **universal-toggle** using **one** of the following methods: 
@@ -27,6 +28,14 @@ You can install **universal-toggle** using **one** of the following methods:
 ```
 
 </details>
+
+## Testing
+To test **universal-toggle** use the following commands in your Linux terminal:
+
+```shell
+cd /path/to/universal-toggle/tests
+emacs --batch -l ut-ert-tests.el
+```
 
 ## Contributions
 Issues, pull requests, and forks are welcome.
