@@ -1,4 +1,4 @@
-;;; ut-ert-test-keys.el --- Toggleable universal arguments -*- lexical-binding: t; -*-
+;;; ut-ert-test-keys.el --- Test universal-toggle key sequences -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2025-2026
 
