@@ -1,4 +1,4 @@
-;;; ut-ert-test-keys.el --- Test universal-toggle key sequences -*- lexical-binding: t; -*-
+;;; universal-toggle-test-keys.el --- Test universal-toggle key sequences -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2025-2026
 
@@ -34,16 +34,16 @@
 
 (load-file "../universal-toggle.el")
 
-(ert-deftest ut-ert-test-keys-universal-argument ()
+(ert-deftest universal-toggle-test-keys-universal-argument ()
   (should (equal (lookup-key universal-toggle-mode-map [?\C-u]) 'universal-argument))
   (should (equal (lookup-key universal-toggle-mode-map [?+]) 'universal-argument))
   (should (equal (lookup-key universal-toggle-mode-map [kp-add]) 'universal-argument)))
 
-(ert-deftest ut-ert-test-keys-negative-argument ()
+(ert-deftest universal-toggle-test-keys-negative-argument ()
   (should (equal (lookup-key universal-toggle-mode-map [?-]) 'negative-argument))
   (should (equal (lookup-key universal-toggle-mode-map [kp-subtract]) 'negative-argument)))
 
-(ert-deftest ut-ert-test-keys-digit-argument ()
+(ert-deftest universal-toggle-test-keys-digit-argument ()
   (should (equal (lookup-key universal-toggle-mode-map [?0]) 'digit-argument))
   (should (equal (lookup-key universal-toggle-mode-map [?1]) 'digit-argument))
   (should (equal (lookup-key universal-toggle-mode-map [?2]) 'digit-argument))
@@ -65,8 +65,8 @@
   (should (equal (lookup-key universal-toggle-mode-map [kp-8]) 'digit-argument))
   (should (equal (lookup-key universal-toggle-mode-map [kp-9]) 'digit-argument)))
 
-(provide 'ut-ert-test-keys)
+(provide 'universal-toggle-test-keys)
 
 ;; End:
 
-;;; ut-ert-test-keys.el ends here
+;;; universal-toggle-test-keys.el ends here

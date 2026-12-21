@@ -1,4 +1,4 @@
-;;; ut-ert-tests.el --- Tests for universal-toggle -*- lexical-binding: t; -*-
+;;; universal-toggle-tests.el --- Tests for universal-toggle -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2025-2026
 
@@ -33,11 +33,11 @@
 (require 'ert)
 
 (when noninteractive
-  (load-file (expand-file-name "ut-ert-test-keys.el"
+  (load-file (expand-file-name "universal-toggle-test-keys.el"
                                (file-name-directory load-file-name)))
-  (let ((stats (ert-run-tests-batch "^ut-ert-test-")))
+  (let ((stats (ert-run-tests-batch "^universal-toggle-test-")))
     (kill-emacs (ert-stats-completed-unexpected stats))))
 
 ;; End:
 
-;;; ut-ert-tests.el ends here
+;;; universal-toggle-tests.el ends here
