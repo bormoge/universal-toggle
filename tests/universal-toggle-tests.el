@@ -8,7 +8,7 @@
 ;; Version: 0.1.0
 ;; Keywords: convenience mode
 ;; URL: http://github.com/bormoge/universal-toggle
-;; Package-Requires: ((emacs "24.1"))
+;; Package-Requires: ((emacs "24.4"))
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;; This program is free software; you can redistribute it and/or modify
