@@ -35,6 +35,8 @@
 (when noninteractive
   (load-file (expand-file-name "universal-toggle-test-keys.el"
                                (file-name-directory load-file-name)))
+  (load-file (expand-file-name "universal-toggle-test-get-pcpa.el"
+                               (file-name-directory load-file-name)))
   (let ((stats (ert-run-tests-batch "^universal-toggle-test-")))
     (kill-emacs (ert-stats-completed-unexpected stats))))
 

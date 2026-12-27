@@ -219,7 +219,7 @@ PREFIX is the value given through `universal-argument'.
 
 The behavior of this function depends on the value of
 `universal-toggle-get-cpa-method'."
-  (let* ((original-func (intern-soft (subr-name original-func)))
+  (let* ((original-func (intern-soft (if (subrp original-func) (subr-name original-func) original-func)))
          (prefix (if (listp prefix) (car prefix) prefix))
          (pcpa (universal-toggle--assoc-pcpa-alist original-func))
          (final-pcpa (cl-case universal-toggle-get-cpa-method
