@@ -34,7 +34,7 @@ To test **universal-toggle** use the following commands in your Linux terminal:
 
 ```shell
 cd /path/to/universal-toggle/tests
-emacs --batch -l universal-toggle-tests.el
+emacs -Q --batch -l universal-toggle-tests.el
 ```
 
 ## Contributions
