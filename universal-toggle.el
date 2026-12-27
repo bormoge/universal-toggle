@@ -169,8 +169,8 @@ This variable is relevant only when `global-universal-toggle-mode' is enabled."
 (defvar universal-toggle--toggle-self-insert-commands nil
   "Variable that defines the state of `universal-toggle-toggle-key-bindings'.")
 
-(defvar universal-toggle-pcpa-alist-copy nil
-  "Snapshot copy of `universal-toggle-pcpa-alist'.")
+(defvar universal-toggle--pcpa-alist-snapshot nil
+  "Snapshot of `universal-toggle-pcpa-alist'.")
 
 
 
@@ -208,7 +208,7 @@ This variable is relevant only when `global-universal-toggle-mode' is enabled."
 
 This function fetches `universal-toggle-pcpa-alist',
 checks the first pair (ORIGINAL-FUNC . INTEGER) and returns the INTEGER."
-  (round (cdr (cl-assoc original-func universal-toggle-pcpa-alist-copy))))
+  (round (cdr (cl-assoc original-func universal-toggle--pcpa-alist-snapshot))))
 
 (defun universal-toggle--get-pcpa (original-func prefix)
   "Return the predefined `current-prefix-arg' or PREFIX for ORIGINAL-FUNC.
@@ -246,14 +246,14 @@ This function is only called if a pair (ORIGINAL-FUNC . INTEGER) is found in
   "`advice-add' functions defined in `universal-toggle-pcpa-alist'.
 
 See also `universal-toggle-apply-pcpa-function'."
-  (cl-loop for function in (mapcar 'car universal-toggle-pcpa-alist-copy)
+  (cl-loop for function in (mapcar 'car universal-toggle--pcpa-alist-snapshot)
            do (advice-add function :around universal-toggle-apply-pcpa-function)))
 
 (defun universal-toggle--remove-advices ()
   "`advice-remove' functions defined in `universal-toggle-pcpa-alist'.
 
 See also `universal-toggle-apply-pcpa-function'."
-  (cl-loop for function in (mapcar 'car universal-toggle-pcpa-alist-copy)
+  (cl-loop for function in (mapcar 'car universal-toggle--pcpa-alist-snapshot)
            do (advice-remove function universal-toggle-apply-pcpa-function)))
 
 
@@ -284,7 +284,7 @@ individual basis by setting the variable `universal-toggle-pcpa-alist'."
   (if global-universal-toggle-mode
       (progn
         (when universal-toggle-enable-pcpa
-          (setq universal-toggle-pcpa-alist-copy universal-toggle-pcpa-alist)
+          (setq universal-toggle--pcpa-alist-snapshot universal-toggle-pcpa-alist)
           (universal-toggle--add-advices)))
     (progn
       (universal-toggle--remove-advices))))
