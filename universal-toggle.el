@@ -1,6 +1,6 @@
 ;;; universal-toggle.el --- Toggleable universal arguments -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2025-2026
+;; Copyright (C) 2026-2027
 
 ;; Author: Geralld Borbón <geralldborbon@gmail.com>
 ;; Maintainer: Geralld Borbón <geralldborbon@gmail.com>
