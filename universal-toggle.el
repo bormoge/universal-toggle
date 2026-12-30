@@ -75,7 +75,7 @@ This variable allows `global-universal-toggle-mode' to use default, predefined
 `current-prefix-arg' values for functions defined in
 `universal-toggle-pcpa-alist'.
 
-This variable is relevant only when `global-universal-toggle-mode' is enabled."
+This variable is only relevant when `global-universal-toggle-mode' is enabled."
   :group 'universal-toggle
   :type 'boolean)
 
@@ -95,7 +95,7 @@ where:
 * `next-line' and `previous-line' are the names of interactive functions.
 * 4 and 8 are predefined `current-prefix-arg' values.
 
-This variable is relevant only when `global-universal-toggle-mode' is enabled."
+This variable is only relevant when `global-universal-toggle-mode' is enabled."
   :group 'universal-toggle
   :type 'alist)
 
@@ -114,7 +114,7 @@ This variable can have the following values:
 * inverse-divide: divide `universal-argument' cpa and predefined cpa.
 * default: ignore predefined `current-prefix-arg'.
 
-This variable is relevant only when `global-universal-toggle-mode' is enabled."
+This variable is only relevant when `global-universal-toggle-mode' is enabled."
   :group 'universal-toggle
   :type '(choice
           (const :tag "Ignore" ignore)
@@ -135,7 +135,7 @@ See `universal-toggle--add-remove'.
 Note that any function assigned to this variable needs to receive the original
 function as an argument.
 
-This variable is relevant only when `global-universal-toggle-mode' is enabled."
+This variable is only relevant when `global-universal-toggle-mode' is enabled."
   :group 'universal-toggle
   :type 'function)
 
@@ -146,7 +146,7 @@ Note that any function assigned to this variable needs to receive two arguments,
 those being the original function and the `current-prefix-arg', and return an
 integer.
 
-This variable is relevant only when `global-universal-toggle-mode' is enabled."
+This variable is only relevant when `global-universal-toggle-mode' is enabled."
   :group 'universal-toggle
   :type 'function)
 
