@@ -166,8 +166,9 @@ This variable is relevant only when `global-universal-toggle-mode' is enabled."
     map)
   "Keymap for `universal-toggle-mode'.")
 
-(defvar universal-toggle--toggle-self-insert-commands nil
-  "Variable that defines the state of `universal-toggle-toggle-key-bindings'.")
+(defvar universal-toggle--toggle-self-insert-commands -1
+  "Variable used internally to identify the state of `universal-toggle-mode-map'.
+See also `universal-toggle-set-key-bindings'.")
 
 (defvar universal-toggle--pcpa-alist-snapshot nil
   "Snapshot of `universal-toggle-pcpa-alist'.")
@@ -176,28 +177,36 @@ This variable is relevant only when `global-universal-toggle-mode' is enabled."
 
 ;; Public functions
 
-(defun universal-toggle-toggle-key-bindings ()
-  "Toggle between `self-insert-command' and the `universal-argument' functions."
-  (interactive)
-  (if universal-toggle--toggle-self-insert-commands
+(defun universal-toggle-set-key-bindings (&optional toggle-value)
+  "Toggle between `self-insert-command' and the `universal-argument' functions.
+
+Set TOGGLE-VALUE to choose between key-bindings.
+* A positive number TOGGLE-VALUE sets the key-bindings to `universal-argument',
+`negative-argument', and `digit-argument'.
+* A negative number TOGGLE-VALUE sets the key-bindings to `self-insert-command'."
+  (interactive "P")
+  (let ((toggle-value
+         (if toggle-value
+             (prefix-numeric-value toggle-value)
+           universal-toggle--toggle-self-insert-commands)))
+    (if (plusp toggle-value)
+        (progn
+          (cl-loop for key in '([?\C-u] [?+] [kp-add])
+                   do (define-key universal-toggle-mode-map key 'universal-argument))
+          (cl-loop for key in '([?-] [kp-subtract])
+                   do (define-key universal-toggle-mode-map key 'negative-argument))
+          (cl-loop for key in '([?0] [?1] [?2] [?3] [?4] [?5] [?6] [?7] [?8] [?9]
+                                [kp-0] [kp-1] [kp-2] [kp-3] [kp-4] [kp-5] [kp-6] [kp-7] [kp-8] [kp-9])
+                   do (define-key universal-toggle-mode-map key 'digit-argument)))
       (progn
-        (cl-loop for key in '([?\C-u] [?+] [kp-add])
-                 do (define-key universal-toggle-mode-map key 'universal-argument))
+        (cl-loop for key in '([?+] [kp-add])
+                 do (define-key universal-toggle-mode-map key 'self-insert-command))
         (cl-loop for key in '([?-] [kp-subtract])
-                 do (define-key universal-toggle-mode-map key 'negative-argument))
+                 do (define-key universal-toggle-mode-map key 'self-insert-command))
         (cl-loop for key in '([?0] [?1] [?2] [?3] [?4] [?5] [?6] [?7] [?8] [?9]
                               [kp-0] [kp-1] [kp-2] [kp-3] [kp-4] [kp-5] [kp-6] [kp-7] [kp-8] [kp-9])
-                 do (define-key universal-toggle-mode-map key 'digit-argument))
-        (setq universal-toggle--toggle-self-insert-commands nil))
-    (progn
-      (cl-loop for key in '([?+] [kp-add])
-                 do (define-key universal-toggle-mode-map key 'self-insert-command))
-      (cl-loop for key in '([?-] [kp-subtract])
-               do (define-key universal-toggle-mode-map key 'self-insert-command))
-      (cl-loop for key in '([?0] [?1] [?2] [?3] [?4] [?5] [?6] [?7] [?8] [?9]
-                            [kp-0] [kp-1] [kp-2] [kp-3] [kp-4] [kp-5] [kp-6] [kp-7] [kp-8] [kp-9])
-               do (define-key universal-toggle-mode-map key 'self-insert-command)))
-    (setq universal-toggle--toggle-self-insert-commands t)))
+                 do (define-key universal-toggle-mode-map key 'self-insert-command))))
+    (setq universal-toggle--toggle-self-insert-commands (- toggle-value))))
 
 
 
@@ -221,6 +230,7 @@ The behavior of this function depends on the value of
 `universal-toggle-get-cpa-method'."
   (let* ((original-func (intern-soft (if (subrp original-func) (subr-name original-func) original-func)))
          (prefix (if (listp prefix) (car prefix) prefix))
+         ;; (prefix (prefix-numeric-value prefix))
          (pcpa (universal-toggle--assoc-pcpa-alist original-func))
          (final-pcpa (cl-case universal-toggle-get-cpa-method
                        (ignore pcpa)
