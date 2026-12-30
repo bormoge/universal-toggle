@@ -150,6 +150,15 @@ This variable is only relevant when `global-universal-toggle-mode' is enabled."
   :group 'universal-toggle
   :type 'function)
 
+(defcustom universal-toggle-advice-depth 100
+  "Priority of advices created by `universal-toggle--add-advices'.
+
+The higher the number, the lower the priority of the advices.
+
+This variable is only relevant when `global-universal-toggle-mode' is enabled."
+  :group 'universal-toggle
+  :type 'integer)
+
 
 
 ;; Non-customizable variables
@@ -257,7 +266,8 @@ This function is only called if a pair (ORIGINAL-FUNC . INTEGER) is found in
 
 See also `universal-toggle-apply-pcpa-function'."
   (cl-loop for function in (mapcar 'car universal-toggle--pcpa-alist-snapshot)
-           do (advice-add function :around universal-toggle-apply-pcpa-function)))
+           do (advice-add function :around universal-toggle-apply-pcpa-function
+                          `((depth . ,universal-toggle-advice-depth)))))
 
 (defun universal-toggle--remove-advices ()
   "`advice-remove' functions defined in `universal-toggle-pcpa-alist'.
